@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منفعة | MANFAA</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #faf8fc;
+  color: #30213b;
+}
+
+header {
+  background: #551477;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 35px;
+  margin: 5px;
+}
+
+header p {
+  font-size: 17px;
+}
+
+nav {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+nav a {
+  color: #551477;
+  text-decoration: none;
+  margin: 10px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: #f0e4f6;
+}
+
+.hero h2 {
+  font-size: 27px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+.search {
+  width: 85%;
+  max-width: 500px;
+  padding: 14px;
+  border: 1px solid #aaa;
+  border-radius: 25px;
+  font-size: 16px;
+}
+
+section {
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.category {
+  background: white;
+  padding: 22px 10px;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px #ddd;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px #ddd;
+}
+
+.card h3 {
+  color: #551477;
+}
+
+.card button {
+  background: #551477;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+}
+
+.add {
+  background: #dcae38;
+  color: #30133d;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 25px;
+  font-size: 17px;
+}
+
+footer {
+  background: #551477;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+@media(max-width:450px) {
+  nav a {
+    margin: 5px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>منفعة MANFAA</h1>
+<p>حاجتك عند غيرك.. ومنفعتك بتبدأ هنا</p>
+</header>
+
+<nav>
+<a href="#">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#products">المنتجات</a>
+<a href="#contact">تواصل معنا</a>
+</nav>
+
+<div class="hero">
+<h2>مرحباً بك في سوق منفعة</h2>
+<p>استأجر، أعِر، بِع، واشترِ بكل سهولة</p>
+
+<input class="search" id="search"
+placeholder="ابحث عن الشيء الذي تحتاجه..."
+oninput="searchProducts()">
+</div>
+
+<section id="categories">
+<h2>تصفح الأقسام</h2>
+
+<div class="categories">
+<div class="category" onclick="filterProducts('إيجار')">🏠 إيجار</div>
+<div class="category" onclick="filterProducts('إعارة')">🤝 إعارة</div>
+<div class="category" onclick="filterProducts('بيع وشراء')">🛍️ بيع وشراء</div>
+<div class="category" onclick="filterProducts('خدمات')">🛠️ خدمات ومهارات</div>
+</div>
+</section>
+
+<section id="products">
+<h2>أحدث العروض</h2>
+
+<div class="products" id="productList">
+
+<div class="card" data-category="إيجار">
+<h3>👗 فستان سهرة</h3>
+<p>فستان أنيق للمناسبات للإيجار.</p>
+<button>عرض التفاصيل</button>
+</div>
+
+<div class="card" data-category="إيجار">
+<h3>📷 كاميرا تصوير</h3>
+<p>كاميرا للتصوير والمناسبات.</p>
+<button>عرض التفاصيل</button>
+</div>
+
+<div class="card" data-category="إعارة">
+<h3>🪑 أثاث منزلي</h3>
+<p>أغراض منزلية للإعارة.</p>
+<button>عرض التفاصيل</button>
+</div>
+
+<div class="card" data-category="بيع وشراء">
+<h3>🛋️ أثاث مستعمل</h3>
+<p>أثاث للبيع بحالة جيدة.</p>
+<button>عرض التفاصيل</button>
+</div>
+
+<div class="card" data-category="خدمات">
+<h3>💻 خدمات إلكترونية</h3>
+<p>خدمات وتصميم ومهارات متنوعة.</p>
+<button>عرض التفاصيل</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>عندك حاجة تعرضها؟</h2>
+<p>شارك الآخرين أغراضك وخدماتك واستفد منها.</p>
+<button class="add" onclick="alert('قريباً: إضافة إعلان جديد')">
+أضف إعلانك
+</button>
+</section>
+
+<footer id="contact">
+<h3>منفعة MANFAA</h3>
+<p>منفعة ليك.. ومنفعة لغيرك ❤️</p>
+<p>سوق يجمعنا ويقرب احتياجاتنا</p>
+</footer>
+
+<script>
+function searchProducts() {
+  let value = document.getElementById('search').value;
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display =
+      card.innerText.includes(value) ? '' : 'none';
+  });
+}
+
+function filterProducts(category) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display =
+      card.dataset.category === category ? '' : 'none';
+  });
+  document.getElementById('products').scrollIntoView();
+}
+</script>
+
+</body>
+</html>
